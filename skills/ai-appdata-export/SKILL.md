@@ -17,6 +17,7 @@ compatibility: Windows; Python 3.14+ recommended (dsh export auto-falls back to 
    - `py` 不存在 / Python 未安装 → 告诉用户：本技能需要 Python（官方 python.org 或 `winget install Python.Python.3.14`，装完重开终端）；zc/wb 导出任何 3.x 都行，只有 dsh 建议 3.14+。用户不想装就到此为止，不硬来。
    - Python 3.14 以下 → zc/wb 照常；dsh 导出前提示一句"将尝试 zstandard 回退包，没有则需 `pip install zstandard`"，失败时把这句安装指引给用户。
    - 正常 → 继续。
+0.5 **查找会话按三层递进**：① 标题 `list --filter`（标题是模型随改写的缓存，用户记的旧标题可能已不存在）；② 标题搜不到 → **正文级** `list --platform wb --contains 关键词`（扫用户原话原文）；③ 还不行 → 让用户给"最后更新时间"，按 list 的时间列（已按最后更新时间排序）锁定。找到的判据：更新时间与用户说法吻合、用户原话对题。禁止只在标题层搜不到就断言"没有这个对话"。
 1. 用户没说清平台/哪段对话时，先问一句：哪个平台（zc=ZCode / wb=WorkBuddy / dsh=DeepSeek Harness）、标题关键词或 id 前缀。
 2. **直接跑脚本，不要自己读数据库/解包文件**（省 token，也避免引号和编码坑）：
    ```
